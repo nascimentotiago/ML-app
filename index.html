@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex,nofollow">
+<title>Investor App Prototype</title>
+<meta name="claude:search" content="A clickable black-and-white mobile prototype of an investor app with five tabs: Home, Portfolio, Updates, Events and Documents, plus an account screen behind the avatar, plus fund detail and transactions screens. You tap through the screens like on a phone. Wireframe style with grey cards and sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: wireframe, calm, functional — black, white and greys only
+   IDEA: a phone app in grey wireframe, tapped through like the real thing
+   PICTURE: the app screen itself, full height on a phone, framed on desktop
+   COLOUR and TYPE: #f2f2f2 ground, white cards, #2b2b2b ink and dark cards; Manrope
+   LAYOUT: one 430px column, fixed tab bar, hash-routed screens */
+:root{color-scheme:light;--bg:#f2f2f2;--card:#fff;--ink:#2b2b2b;--soft:#5e5e5e;--mute:#8f8f8f;--line:#e3e3e3;--ph:#d6d6d6}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+button{color:inherit;font-family:inherit;-webkit-appearance:none;appearance:none}a{color:inherit}
+html,body{margin:0;background:#cfcfcf;color:var(--ink);font:15px/1.4 Manrope,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{max-width:430px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--bg);position:relative;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+@media(min-width:500px){body{padding:24px 0}.app{border-radius:36px;min-height:860px;overflow:hidden;box-shadow:0 20px 60px #0003}}
+.screen{display:none;padding:calc(12px + env(safe-area-inset-top)) 20px 32px}.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+.top{display:flex;align-items:center;gap:12px;margin:8px 0 18px}.top h1{font-size:30px;margin:0;font-weight:700;flex:1}
+.nav{display:flex;align-items:center;gap:6px;margin:4px 0 12px;font-weight:600;cursor:pointer;background:none;border:0;font:600 15px Manrope,sans-serif;color:var(--ink);padding:6px 0}
+.sec{margin-top:26px}.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.sh h2{font-size:17px;margin:0}
+.link{color:var(--soft);font-weight:600;font-size:13px;background:none;border:0;cursor:pointer;font-family:inherit;padding:6px 0}
+.card{background:var(--card);border-radius:14px;padding:16px}.grp{background:var(--card);border-radius:14px;padding:2px 16px}
+.dark{background:var(--ink);color:#fff;border-radius:18px;padding:20px}
+.dark .lab{color:#e3e3e3;font-size:13px;font-weight:600}.dark .sub{color:#a6a6a6;font-size:12px}
+.big{font-size:34px;font-weight:700;margin:6px 0 2px;letter-spacing:-.01em}
+.bar{display:flex;gap:3px;height:8px;margin:12px 0}.bar i{display:block;border-radius:4px;background:#fff}.bar i+i{background:#5e5e5e}
+.figs{display:flex;justify-content:space-between;gap:8px}.figs b{display:block;font-size:15px}.figs span{font-size:12px;color:#a6a6a6;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.mul{display:flex;gap:16px;margin-top:12px;font-size:12px;color:#a6a6a6}.mul b{color:#fff;margin-left:4px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.row:last-child{border-bottom:0}
+.row .t{flex:1}.row .t b{display:block;font-weight:600}.row .t small{color:var(--mute);font-size:12px}
+.chev{color:var(--mute);font-size:18px}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--line);color:#4a4a4a;white-space:nowrap}.pill.d{background:var(--ink);color:#fff}
+.btns{display:flex;gap:8px;margin-top:12px}.btn{flex:1;min-height:44px;border-radius:99px;border:1px solid var(--ink);background:#fff;color:var(--ink);font:700 14px Manrope,sans-serif;cursor:pointer;padding:10px 14px}.btn.p{background:var(--ink);color:#fff}.btn.l{border-color:var(--line)}
+.seg{display:flex;background:var(--line);border-radius:99px;padding:3px;gap:2px}.seg button{flex:1;border:0;background:none;border-radius:99px;padding:8px 4px;font:600 13px Manrope,sans-serif;color:var(--soft);cursor:pointer;min-height:36px}.seg button{transition:background .2s ease,color .2s ease,box-shadow .2s ease}.seg button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px #0001}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 12px;font:600 13px Manrope,sans-serif;color:var(--ink);cursor:pointer}
+.act{border:1.5px solid var(--ink)}
+.ph{background:var(--ph);border-radius:10px}
+.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-between;padding:8px 18px calc(10px + env(safe-area-inset-bottom));z-index:5}
+@media(min-width:500px){.tabbar{position:absolute;bottom:0;border-radius:0 0 36px 36px}}
+.tabbar button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 11px Manrope,sans-serif;color:var(--mute);cursor:pointer;min-width:56px;padding:4px 0}.tabbar button.on{color:var(--ink);font-weight:700}
+.tabbar svg{width:22px;height:22px}
+.fund{display:block;margin-bottom:10px;cursor:pointer}.fh{display:flex;gap:10px;align-items:center}.fh .t{flex:1}.fh b{display:block}.fh small{color:var(--mute);font-size:12px}
+.mini{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:11px;font-weight:600;color:var(--soft)}.mini .tr{flex:1;height:5px;background:var(--line);border-radius:3px;overflow:hidden}.mini .tr i{display:block;height:100%;background:var(--ink)}
+.upd{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.upd .t{flex:1}.upd .m{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mute);margin-bottom:4px}.upd b{display:block;font-size:15px}.upd small{color:var(--mute);font-size:12px}.upd .ph{width:72px;height:72px;flex:none}
+.date{width:52px;height:56px;border-radius:10px;background:var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}.date small{font-size:10px;font-weight:700;color:var(--soft)}.date b{font-size:20px}.date.d{background:var(--ink);color:#fff}.date.d small{color:#a6a6a6}
+.dash{border:1px dashed #a6a6a6;border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px}
+.tx{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.tx:last-child{border-bottom:0}.ic{color:var(--soft);width:34px;height:34px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none}.tx .t{flex:1}.tx .t b{display:block}.tx .t small{color:var(--mute);font-size:12px}.tx .a{text-align:right}.tx .a b{display:block}
+.recaps{display:grid;grid-template-columns:1fr 1fr;gap:10px}.recaps .card{padding:0;overflow:hidden}.recaps .ph{height:96px;border-radius:0}.recaps div div{padding:10px 12px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-bottom:12px}.facts small{display:block;color:var(--mute);font-size:12px}
+.sheet{position:fixed;inset:0;background:#0006;display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}.sheet .in{background:#fff;width:100%;max-width:430px;border-radius:22px 22px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 6px;font-size:18px}.sheet p{color:var(--soft);margin:0 0 14px}.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+[data-go],[data-tab],[data-sheet],[data-back],[data-close],.seg button{cursor:pointer;transition:transform .12s ease,opacity .12s ease}
+[data-go]:active,[data-sheet]:active,[data-back]:active,[data-close]:active,.tabbar button:active{transform:scale(.97);opacity:.85}
+.row,.upd,.fund,.btn,.chip,.link{cursor:default}
+[data-go].row,[data-go].fund,[data-go].btn,[data-go].chip,[data-go].link,[data-sheet].row,[data-sheet].btn,[data-sheet].chip,[data-sheet].link,[data-close].row,[data-close].btn,[data-back]{cursor:pointer}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}}@keyframes up{from{transform:translateY(100%)}}
+.sheet.on{animation:fade .2s ease}.sheet.on .in{animation:up .28s cubic-bezier(.2,.8,.2,1)}
+.cas{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}.toast.on{opacity:1}
+.cc{border:1px solid var(--line);border-radius:14px}
+.dark{padding:24px}.dark .vd .big{margin:6px 0 0}.dark .vd .sub{margin-top:2px}
+.crow{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px}.crow b{font-size:16px}
+.dark .bar{margin:10px 0 18px}.mul{margin-top:28px}
+.ph-pill{display:inline-block;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;background:#ffffff24;color:#fff}
+.av{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;border:0;font:700 14px Manrope,sans-serif;display:flex;align-items:center;justify-content:center;flex:none}
+.newp{border:1px solid #d1d1d1;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:600;color:var(--soft)}
+.done{background:none;border:0;font:700 16px Manrope,sans-serif;color:var(--ink);cursor:pointer;padding:6px 0}
+.app.modal .tabbar{display:none}
+.fund .fh{align-items:flex-start}.fund .val{text-align:right}
+.note{font-size:11px;color:var(--mute);text-align:center;margin-top:28px}
+</style>
+<div class="app">
+
+<!-- HOME -->
+<section class="screen" id="home">
+ <div class="top" style="align-items:flex-start"><div style="flex:1"><div style="color:var(--soft);font-size:14px">Good afternoon,</div><div style="font-size:22px;font-weight:700">Jan de Vries</div></div><button class="av" data-go="account" aria-label="Account">JV</button></div>
+ <div class="dark" style="margin-top:16px;cursor:pointer" data-go="portfolio">
+  <div class="vd"><div class="lab">Estimated value</div><div class="big">€ 1.240.000</div><div class="sub">As of 30 Sep</div></div>
+  <div class="crow"><span class="lab">Commitment · € 1.500.000</span><b>65% called</b></div>
+  <div class="bar"><i style="flex:65"></i><i style="flex:35"></i></div>
+  <div class="figs"><div><span><i class="dot" style="background:#fff"></i>Called</span><b>€ 980k</b></div><div><span><i class="dot" style="background:#5e5e5e"></i>Uncalled</span><b>€ 520k</b></div><div><span>Distributed</span><b>€ 210k</b></div></div>
+ </div>
+ <div class="sec"><div class="sh"><h2>Updates</h2><button class="link" data-go="updates">See all</button></div>
+  <div class="card cc"><div style="display:flex;justify-content:space-between;align-items:center"><span class="pill">CAPITAL CALL</span><small style="color:var(--soft);font-weight:600">Due 15 Dec</small></div>
+  <div style="font-size:24px;font-weight:700;margin-top:10px">€ 45.000</div><small style="color:var(--mute)">Marktlink Venture Capital Fund V · Holding BV</small>
+  <div class="btns"><button class="btn p" data-sheet="pay">Pay now</button><button class="btn l">Details</button></div></div>
+  <div id="homeUpd" style="margin-top:6px"></div></div>
+ <div class="sec"><div class="sh"><h2>Next event</h2><button class="link" data-go="events">All events</button></div>
+  <div class="card" style="display:flex;gap:14px;align-items:center;cursor:pointer" data-go="events"><div class="date"><small>JAN</small><b>21</b></div><div><b>Private Markets Outlook 2027</b><br><small style="color:var(--mute)">Amsterdam · 17:00</small><br><span class="pill d" style="margin-top:4px">YOU’RE REGISTERED</span></div></div></div>
+ <div class="sec"><div class="sh"><h2>Open for investment</h2></div>
+  <div class="card" style="background:#e3e3e3"><span class="pill" style="background:#fff">VENTURE CAPITAL</span><div style="font-size:18px;font-weight:700;margin:8px 0 4px">Venture Capital V</div><div style="color:var(--soft);font-size:13px">Investing in tech companies before they go public. Now open for subscription.</div><div class="btns"><button class="btn" style="flex:0 0 auto">I’m interested</button></div></div></div>
+ <p class="note">Prototype · sample data</p>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="screen" id="portfolio">
+ <div class="top"><h1>Portfolio</h1><button class="chip" data-sheet="entities">All entities · 2 ▾</button></div>
+ <div class="dark">
+  <div class="vd"><div class="lab">Net asset value</div><div class="big">€ 1.240.000</div><div class="sub">As of 30 Sep</div></div>
+  <div class="crow"><span class="lab">Commitment · € 1.500.000</span><b>65% called</b></div>
+  <div class="bar"><i style="flex:65"></i><i style="flex:35"></i></div>
+  <div class="figs"><div><span><i class="dot" style="background:#fff"></i>Called</span><b>€ 980k</b></div><div><span><i class="dot" style="background:#5e5e5e"></i>Uncalled</span><b>€ 520k</b></div><div><span>Distributed</span><b>€ 210k</b></div></div>
+  <div class="mul"><span>Total value<b>1.48×</b> <button class="link" style="color:#a6a6a6;padding:0;width:16px;height:16px;border:1.4px solid #a6a6a6;border-radius:50%;font-size:10px;line-height:12px;font-weight:700" data-sheet="tvpi">i</button></span><span>Paid back<b>0.21×</b> <button class="link" style="color:#a6a6a6;padding:0;width:16px;height:16px;border:1.4px solid #a6a6a6;border-radius:50%;font-size:10px;line-height:12px;font-weight:700" data-sheet="dpi">i</button></span></div>
+ </div>
+ <button class="btn l" style="width:100%;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;background:#fff" data-go="transactions"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15M15 4l4 4-4 4"/><path d="M20 16H5M9 12l-4 4 4 4"/></svg>View transactions</button>
+ <div class="sec"><div class="sh"><h2>Your funds · 4</h2><button class="link">Sort</button></div><div id="funds"></div>
+  <div class="dash"><div style="flex:1"><b>Venture Capital V</b><br><small style="color:var(--mute)">Subscription in review · nothing needed from you</small></div><span class="pill">PENDING</span></div></div>
+</section>
+
+<!-- FUND DETAIL -->
+<section class="screen" id="fund">
+ <button class="nav" data-go="portfolio">‹ Portfolio</button>
+ <h1 style="font-size:28px;margin:8px 0 2px">Private Equity Fund III</h1><small style="color:var(--mute)">Vintage 2023 · held by De Vries Holding BV</small>
+ <div class="dark" style="margin-top:16px">
+  <div class="vd"><div style="display:flex;justify-content:space-between;align-items:center"><div class="lab">Your position</div><span class="ph-pill">Investment period</span></div><div class="big">€ 540.000</div><div class="sub">As of 30 Sep</div></div>
+  <div class="crow"><span class="lab">Commitment · € 600.000</span><b>55% called</b></div>
+  <div class="bar"><i style="flex:55"></i><i style="flex:45"></i></div>
+  <div class="figs"><div><span><i class="dot" style="background:#fff"></i>Called</span><b>€ 330k</b></div><div><span><i class="dot" style="background:#5e5e5e"></i>Uncalled</span><b>€ 270k</b></div><div><span>Distributed</span><b>€ 0</b></div></div>
+  <div class="mul"><span>Total value<b>1.64×</b></span><span>Paid back<b>0.00×</b></span></div>
+ </div>
+ <div style="margin-top:16px"><div class="card cc"><div style="display:flex;justify-content:space-between;align-items:center"><span class="pill">CAPITAL CALL</span><small style="color:var(--soft);font-weight:600">Due 15 Dec</small></div>
+  <div style="font-size:24px;font-weight:700;margin-top:10px">€ 45.000</div><small style="color:var(--mute)">Marktlink Private Equity Fund III · Holding BV</small>
+  <div class="btns"><button class="btn p" data-sheet="pay">Pay now</button><button class="btn l">Details</button></div></div></div>
+ <div class="sec"><div class="sh"><h2>Latest from this fund</h2><button class="link" data-go="updates">All updates</button></div><div class="grp">
+  <div class="row"><div class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg></div><div class="t"><b>Q3 2026 report is available</b><small>Report · 28 Nov</small></div><span class="pill d">NEW</span></div>
+  <div class="row"><div class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6"/></svg></div><div class="t"><b>Add-on acquisition completed</b><small>Highlight · 12 Nov</small></div></div></div></div>
+ <div class="card" style="margin-top:16px"><small style="color:var(--mute);font-weight:600">Q3 2026 · your position</small><p style="margin:6px 0 0;font-weight:600">Steady quarter: two portfolio companies grew revenue by more than 15%; the next call is expected in Q1 2027.</p><div class="btns"><button class="btn l">Read summary</button><button class="btn l">PDF</button></div></div>
+ <div class="sec"><div class="sh"><h2>Transactions</h2><button class="link" data-go="transactions">All</button></div><div class="grp" id="fundTx"></div></div>
+ <div class="sec"><div class="sh"><h2>Documents</h2><button class="link">All</button></div><div class="grp">
+  <div class="row"><div class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6"/></svg></div><div class="t"><b>Capital account statement Q3</b><small>PDF · 28 Nov</small></div><span class="chev"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span></div>
+  <div class="row"><div class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6"/></svg></div><div class="t"><b>Subscription agreement</b><small>PDF · 2023</small></div><span class="chev"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span></div></div></div>
+ <div class="sec"><div class="sh"><h2>About the fund</h2></div><div class="card"><div class="facts"><div><small>Fund size</small><b>€ 250 million</b></div><div><small>Vintage</small><b>2023</b></div><div><small>Companies</small><b>11 of ~15</b></div><div><small>Focus</small><b>Benelux SMEs</b></div></div><p style="margin:0;color:var(--soft);font-size:13px">Invests in profitable, founder-led companies in the Benelux and helps them grow through professionalisation and add-on acquisitions.</p></div></div>
+ <div class="sec"><div class="sh"><h2>Questions about this fund</h2></div><div class="card"><div style="display:flex;gap:12px;align-items:center"><div class="ph" style="width:40px;height:40px;border-radius:50%"></div><div><b>Sanne Bakker</b><br><small style="color:var(--mute)">Usually replies within 1 working day</small></div></div><div class="btns"><button class="btn p">Send a message</button><button class="btn l">Call</button></div></div></div>
+</section>
+
+<!-- TRANSACTIONS -->
+<section class="screen" id="transactions">
+ <button class="nav" data-back>‹ Back</button>
+ <div class="top" style="margin-top:0"><h1>Transactions</h1></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="dark" style="padding:16px"><div class="lab">To pay</div><div style="font-size:22px;font-weight:700">€ 45.000</div><div class="sub">1 open capital call</div></div><div class="card"><small style="color:var(--soft);font-weight:600">Received in 2026</small><div style="font-size:22px;font-weight:700">€ 32.500</div><small style="color:var(--mute)">2 distributions</small></div></div>
+ <div style="display:flex;gap:8px;margin-top:16px;align-items:center"><div class="seg" id="txSeg" style="flex:1"><button class="on" data-f="all">All</button><button data-f="out">Calls</button><button data-f="in">Distributions</button></div><button class="chip" style="width:40px;height:40px;justify-content:center;padding:0" data-sheet="filter" aria-label="Filter"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>
+ <small style="display:block;color:var(--mute);margin-top:8px;font-weight:600">All entities · All funds</small>
+ <div id="txList"></div>
+ <button class="btn l" style="width:100%;margin-top:20px">Export for my accountant</button>
+</section>
+
+<!-- UPDATES -->
+<section class="screen" id="updates">
+ <div class="top"><h1>Updates</h1><span class="newp">3 new</span></div>
+ <div class="seg" id="updSeg"><button class="on" data-f="all">All</button><button data-f="fund">For you</button></div>
+ <div class="sec"><div class="sh"><h2>Action required</h2></div>
+  <div class="card cc"><div style="display:flex;justify-content:space-between;align-items:center"><span class="pill">CAPITAL CALL</span><small style="color:var(--soft);font-weight:600">Due 15 Dec</small></div>
+  <div style="font-size:24px;font-weight:700;margin-top:10px">€ 45.000</div><small style="color:var(--mute)">Marktlink Venture Capital Fund V · Holding BV</small>
+  <div class="btns"><button class="btn p" data-sheet="pay">Pay now</button><button class="btn l">Details</button></div></div>
+ <div id="updList"></div>
+</section>
+
+<!-- EVENTS -->
+<section class="screen" id="events">
+ <div class="top"><h1>Events</h1></div>
+ <div class="seg" id="evSeg"><button class="on" data-f="up">Upcoming</button><button data-f="mine">My events</button><button data-f="past">Past</button></div>
+ <div id="evBody"></div>
+</section>
+
+<!-- DOCUMENTS -->
+<section class="screen" id="documents">
+ <div class="top"><h1>Documents</h1></div>
+ <div style="display:flex;gap:8px"><button class="chip" data-sheet="filter">All funds ▾</button><button class="chip" data-sheet="entities">All entities · 2 ▾</button></div>
+ <div class="sec"><div class="sh"><h2>Recent</h2><button class="link">See all</button></div><div class="grp"><div class="row"><div class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><div class="t"><b>Account statement Q3</b><small>Private Equity Fund III · 28 Nov</small></div><span class="pill d">NEW</span><span class="chev">›</span></div><div class="row"><div class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><div class="t"><b>Quarterly report Q3 2026</b><small>Venture Capital II · 20 Nov</small></div><span class="chev">›</span></div><div class="row"><div class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><div class="t"><b>Capital call notice</b><small>Venture Capital Fund V · 15 Nov</small></div><span class="chev">›</span></div></div></div>
+ <div class="sec"><div class="sh"><h2>Categories</h2><button class="link">All</button></div><div class="grp">
+  <div class="row"><div class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6"/></svg></div><div class="t"><b>Capital account statements</b><small>Q3 2026 added 28 Nov</small></div><span class="pill d">NEW</span><span class="chev">›</span></div>
+  <div class="row"><div class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6"/></svg></div><div class="t"><b>Annual & tax statements</b><small>For your accountant</small></div><span class="chev">›</span></div>
+  <div class="row"><div class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6"/></svg></div><div class="t"><b>Subscription documents</b><small>Per fund and entity</small></div><span class="chev">›</span></div>
+  <div class="row" data-go="transactions"><div class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></div><div class="t"><b>All transactions</b><small>Calls and distributions, all funds</small></div><span class="chev">›</span></div></div></div>
+</section>
+
+<!-- ACCOUNT -->
+<section class="screen" id="account">
+ <div class="top"><h1>Account</h1><button class="done" data-back>Done</button></div>
+ <div class="card" style="display:flex;gap:12px;align-items:center"><div style="width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">JV</div><div style="flex:1"><b style="font-size:17px">Jan de Vries</b><br><small style="color:var(--mute)">jan@devriesholding.nl<br>Investor since 2019</small></div><span class="chev">›</span></div>
+ <div class="sec"><div class="sh"><h2>Entities & access</h2></div><div class="grp">
+  <div class="row"><div class="t"><b>De Vries Holding BV</b><small>3 funds · you: owner</small></div><span class="chev">›</span></div>
+  <div class="row"><div class="t"><b>Jan de Vries (private)</b><small>1 fund · you: owner</small></div><span class="chev">›</span></div>
+  <div class="row"><div class="t"><b>People with access</b><small>Accountant (view & pay) · Partner (view)</small></div><span class="pill">2</span><span class="chev">›</span></div></div></div>
+ <div class="sec"><div class="sh"><h2>Contact</h2></div><div class="card"><div style="display:flex;gap:12px;align-items:center"><div class="ph" style="width:48px;height:48px;border-radius:50%"></div><div><b style="font-size:16px">Sanne Bakker</b><br><small style="color:var(--mute)">Your investor relations contact</small><br><small style="color:var(--soft);font-weight:600">● Usually replies within 1 working day</small></div></div><div class="btns"><button class="btn p">Send a message</button><button class="btn l">Call</button></div></div></div>
+ <div class="sec"><div class="sh"><h2>Settings</h2></div><div class="grp">
+  <div class="row"><div class="t"><b>Language</b></div><small style="color:var(--soft);font-weight:600" id="langV">Nederlands</small><span class="chev">›</span></div>
+  <div class="row"><div class="t"><b>Notifications</b><small>Calls, updates, events</small></div><span class="chev">›</span></div>
+  <div class="row"><div class="t"><b>Security</b><small>Face ID & PIN</small></div><span class="chev">›</span></div>
+  <div class="row"><div class="t"><b>Privacy & legal</b></div><span class="chev">›</span></div></div></div>
+ <p style="text-align:center;margin-top:24px"><button class="link" style="font-size:15px">Log out</button><br><button class="link">About Marktlink Capital (website)</button></p>
+</section>
+
+<nav class="tabbar" id="tabs"></nav>
+</div>
+
+<div class="sheet" id="sheet"><div class="in"><div class="grab"></div><div id="sheetBody"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const IC={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',portfolio:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',updates:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/>',events:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',documents:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'};
+const TABS=['home','portfolio','updates','events','documents'];
+$('#tabs').innerHTML=TABS.map(t=>`<button data-tab="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[t]}</svg>${t[0].toUpperCase()+t.slice(1)}</button>`).join('');
+const parent={fund:'portfolio',transactions:'portfolio',account:'home'};
+let hist=[];
+const cascade=(root,base=0)=>{let i=0;const items=[...root.children].flatMap(c=>c.classList.contains('sec')||c.id==='funds'||c.id==='updList'||c.id==='txList'||c.id==='evBody'||c.id==='homeUpd'?[c,...c.querySelectorAll(':scope > *, :scope > .grp > *, :scope > div > .card')]:[c]);
+ for(const el of items){if(el.tagName==='SCRIPT')continue;el.classList.remove('cas');void el.offsetWidth;el.style.animationDelay=Math.min(base+i*40,600)+'ms';el.classList.add('cas');i++;}};
+function show(id,push=true){if(!document.getElementById(id))id='home';const cur=$('.screen.on');if(push&&cur&&cur.id!==id)hist.push(cur.id);
+ $$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelector('.app').classList.toggle('modal',id==='account');const tab=TABS.includes(id)?id:parent[id];
+ $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);window.scrollTo(0,0);cascade(document.getElementById(id));}
+// data
+const UPD=[{tag:'EXIT',t:'Fund II sells Belgian cybersecurity company',s:'Venture Capital II',d:'2 Dec',new:1,img:1,k:'fund',w:'This week'},
+{tag:'REPORT',t:'Q3 2026 report: your position in PE Fund III',s:'Private Equity Fund III',d:'28 Nov',new:1,k:'fund',w:'This week'},
+{tag:'NEW IN PORTFOLIO',t:'CuspAI joins the VC portfolio',s:'Venture Capital II',d:'26 Nov',new:1,img:1,k:'fund',w:'This week'},
+{tag:'INSIGHT',t:'What does “called capital” mean for you?',s:'Marktlink Capital',d:'10 Nov',img:1,k:'ml',w:'Earlier'},
+{tag:'PAID',t:'Capital call VC Fund II received · € 30.000',s:'Venture Capital II',d:'4 Nov',k:'fund',w:'Earlier'},
+{tag:'EVENT RECAP',t:'Investor Day 2026 in pictures',s:'Marktlink Capital',d:'21 Oct',img:1,k:'ml',w:'Earlier'}];
+const updHTML=u=>`<div class="upd"/g,'')}"><div class="t"><div class="m"><span class="pill">${u.tag}</span>${u.d}${u.new?'<i class="dot" style="background:#2b2b2b;width:7px;height:7px"></i>':''}</div><b style="font-weight:${u.new?700:600}">${u.t}</b><small>${u.s}</small></div>${u.img?'<div class="ph"></div>':''}</div>`;
+function renderUpd(f){const list=UPD.filter(u=>f==='all'||u.k===f);let h='',w='';for(const u of list){if(u.w!==w){w=u.w;h+=`<div class="sec" style="margin-bottom:0"><div class="sh"><h2>${w}</h2></div></div>`;}h+=updHTML(u);}$('#updList').innerHTML=h;}
+$('#homeUpd').innerHTML=UPD.slice(0,3).map(updHTML).join('');renderUpd('all');
+const FUNDS=[['PE','Private Equity Fund III','Vintage 2023 · Holding BV','€ 540k',55,'€ 600.000'],['VC','Venture Capital II','Vintage 2021 · Private','€ 310k',90,'€ 300.000'],['PE','Private Equity Fund I','Vintage 2018 · Holding BV','€ 260k',100,'€ 250.000'],['PC','Private Credit I','Vintage 2024 · Holding BV','€ 130k',30,'€ 350.000']];
+$('#funds').innerHTML=FUNDS.map((f,i)=>`<div class="card fund"${i===0?' data-go="fund"':''}><div class="fh"><span class="pill">${f[0]}</span><div class="t"><b>${f[1]}</b><small>${f[2]}</small></div><div class="val"><b>${f[3]}</b></div></div><div class="mini"><div class="tr"><i style="width:${f[4]}%"></i></div>${f[4]}% of ${f[5]}</div></div>`).join('');
+const TX=[{d:'out',t:'Capital call',m:'VC Fund V · Holding BV · due 15 Dec 2026',a:'€ 45.000',s:'OPEN',g:'Open'},{d:'out',t:'Capital call',m:'VC Fund II · Private · paid 4 Dec',a:'€ 30.000',s:'PROCESSING',g:'Processing'},
+{d:'in',t:'Distribution',m:'PE Fund I · Holding BV · 21 Nov',a:'+ € 12.500',s:'RECEIVED',g:'November 2026'},{d:'out',t:'Capital call',m:'PE Fund III · Holding BV · 8 Nov',a:'€ 60.000',s:'PAID',g:'November 2026'},
+{d:'in',t:'Distribution',m:'PE Fund I · Private · 14 Oct',a:'+ € 20.000',s:'RECEIVED',g:'October 2026'},{d:'out',t:'Capital call',m:'VC Fund II · Private · 2 Oct',a:'€ 25.000',s:'PAID',g:'October 2026'}];
+const txRow=x=>`<div class="tx"><div class="ic">${x.d==='in'?'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7 7 17M17 17H7V7"/></svg>':'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>'}</div><div class="t"><b>${x.t}</b><small>${x.m}</small></div><div class="a"><b>${x.a}</b><span class="pill${x.s==='OPEN'?' d':''}">${x.s}</span></div></div>`;
+function renderTx(f){const list=TX.filter(x=>f==='all'||x.d===f);let h='',g='';for(const x of list){if(x.g!==g){if(g)h+='</div>';g=x.g;h+=`<div class="sec"><div class="sh"><h2>${g}</h2></div></div><div class="grp">`;}h+=txRow(x);
+ if(x.s==='OPEN')h+=`<div class="btns" style="padding-bottom:12px"><button class="btn p">Pay now</button><button class="btn l">Notice (PDF)</button></div>`;}
+ if(g)h+='</div>';if(list.some(x=>x.s==='PROCESSING'))h+=`<small style="display:block;color:var(--mute);margin-top:8px">Bank payments are processed in batches. Usually confirmed within 4 hours; we notify you when it is received.</small>`;$('#txList').innerHTML=h;}
+renderTx('all');
+$('#fundTx').innerHTML=[{d:'out',t:'Capital call',m:'Due 15 Dec 2026',a:'€ 45.000',s:'OPEN'},{d:'out',t:'Capital call',m:'8 Nov 2026',a:'€ 60.000',s:'PAID'},{d:'out',t:'Capital call',m:'3 Jun 2026',a:'€ 90.000',s:'PAID'}].map(txRow).join('');
+const EV={up:[['FEB','05','Webinar: Venture Capital V explained','Online · 12:00 – 13:00','REGISTER'],['MAR','12','Investor breakfast Brussels','Brussels · 08:30 – 10:00','FEW SPOTS LEFT'],['MAY','18','Marktlink Capital Investor Day','Amsterdam · 14:00 – 19:00','INVITE FOLLOWS']]};
+const feat=`<div class="card" style="padding:0;overflow:hidden;margin-top:16px"><div class="ph" style="height:150px;border-radius:0"></div><div style="padding:20px"><div style="display:flex;gap:12px;align-items:flex-start"><div class="date d"><small>JAN</small><b>21</b></div><div><b style="font-size:17px">Private Markets Outlook 2027</b><br><small style="color:var(--mute)">Amsterdam · 17:00 – 20:00</small></div></div><div style="margin-top:16px"><span class="pill d">YOU’RE REGISTERED</span> <span class="pill">+1 GUEST</span></div><div class="btns" style="margin-top:16px"><button class="btn l">Add to calendar</button></div></div></div>`;
+const evRow=e=>`<div class="card" style="display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;padding:12px"><div class="date"><small>${e[0]}</small><b>${e[1]}</b></div><div style="flex:1"><b>${e[2]}</b><br><small style="color:var(--mute)">${e[3]}</small><br><span class="pill" style="margin-top:4px">${e[4]}</span></div></div>`;
+const recaps=`<div class="sec"><div class="sh"><h2>Looking back</h2><button class="link">All recaps</button></div><div class="recaps"><div class="card"><div class="ph"></div><div><b style="font-size:13px">Investor Day 2026</b><br><small style="color:var(--mute);font-size:11px">Recap · photos & slides</small></div></div><div class="card"><div class="ph"></div><div><b style="font-size:13px">Breakfast Antwerp</b><br><small style="color:var(--mute);font-size:11px">Recap · key takeaways</small></div></div></div></div>`;
+function renderEv(f){let h='';if(f==='up')h=feat+`<div class="sec"><div class="sh"><h2>Coming up</h2></div>${EV.up.map(evRow).join('')}<div class="dash"><div><b>Annual meeting 2027</b><br><small style="color:var(--mute)">Save the date · details follow in spring</small></div></div></div>`+recaps;
+ if(f==='mine')h=feat+`<p style="color:var(--mute);margin-top:16px">You are registered for one upcoming event.</p>`;if(f==='past')h=recaps;$('#evBody').innerHTML=h;}
+renderEv('up');
+// segments
+const seg=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$(id+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.f);});
+seg('#txSeg',f=>{renderTx(f);cascade($('#txList'));});seg('#updSeg',f=>{renderUpd(f);cascade($('#updList'));});seg('#evSeg',f=>{renderEv(f);cascade($('#evBody'));});
+// sheets & toasts
+const SH={pay:'<h3>Pay capital call</h3><p>€ 45.000 · Venture Capital Fund V · Holding BV<br>Due 15 Dec 2026</p><div class="grp" style="background:var(--bg);margin-bottom:12px"><div class="row" style="cursor:default"><div class="t"><b>Pay with iDEAL</b><small>Opens your bank app</small></div></div></div><button class="btn p" style="width:100%" data-close>Continue to bank</button>',
+entities:'<h3>Show portfolio for</h3><div class="grp" style="background:var(--bg)"><div class="row" data-close><div class="t"><b>All entities</b><small>2 entities · 4 funds</small></div>✓</div><div class="row" data-close><div class="t"><b>De Vries Holding BV</b><small>3 funds</small></div></div><div class="row" data-close><div class="t"><b>Jan de Vries (private)</b><small>1 fund</small></div></div></div>',
+tvpi:'<h3>Total value (TVPI)</h3><p>What your investment is worth today plus what you already received back, divided by what you paid in. 1.48× means every euro paid in is now worth € 1.48.</p><button class="btn p" style="width:100%" data-close>Got it</button>',
+dpi:'<h3>Paid back (DPI)</h3><p>What you have received back in cash, divided by what you paid in. 0.21× means 21 cents of every euro paid in has already come back to you.</p><button class="btn p" style="width:100%" data-close>Got it</button>',
+filter:'<h3>Filter</h3><p>Entity</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><span class="chip">All entities</span><span class="chip">Holding BV</span><span class="chip">Private</span></div><p>Fund</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"><span class="chip">All funds</span><span class="chip">PE III</span><span class="chip">VC II</span><span class="chip">PE I</span><span class="chip">PC I</span></div><button class="btn p" style="width:100%" data-close>Show results</button>',
+report:'<h3>Q3 2026 · your position</h3><p>Your position in Private Equity Fund III rose to € 540.000. Two portfolio companies grew revenue by more than 15%. One add-on acquisition was completed. The next capital call is expected in Q1 2027.</p><button class="btn l" style="width:100%" data-close>Full report (PDF)</button>',
+message:'<h3>What is your question about?</h3><div class="grp" style="background:var(--bg)"><div class="row" data-close><div class="t"><b>My investment</b></div>›</div><div class="row" data-close><div class="t"><b>A payment</b></div>›</div><div class="row" data-close><div class="t"><b>Documents</b></div>›</div><div class="row" data-close><div class="t"><b>An event</b></div>›</div><div class="row" data-close><div class="t"><b>Something else</b></div>›</div></div>',
+access:'<h3>People with access</h3><div class="grp" style="background:var(--bg);margin-bottom:12px"><div class="row" style="cursor:default"><div class="t"><b>P. Jansen · accountant</b><small>Holding BV · view & pay</small></div></div><div class="row" style="cursor:default"><div class="t"><b>M. de Vries · partner</b><small>All entities · view</small></div></div></div><button class="btn p" style="width:100%" data-close>Invite someone</button>',
+lang:'<h3>Language</h3><div class="grp" style="background:var(--bg)"><div class="row" data-close data-lang="Nederlands"><div class="t"><b>Nederlands</b></div></div><div class="row" data-close data-lang="English"><div class="t"><b>English</b></div></div><div class="row" data-close data-lang="Deutsch"><div class="t"><b>Deutsch</b></div></div><div class="row" data-close data-lang="Français"><div class="t"><b>Français</b></div></div></div>',
+register:'<h3>Register for this event</h3><p>We save your seat and send a confirmation with the details.</p><button class="btn p" style="width:100%" data-close>Register</button>'};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800);}
+function sheet(k){$('#sheetBody').innerHTML=SH[k]||'';$('#sheet').classList.add('on');}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-go],[data-tab],[data-sheet],[data-toast],[data-close],[data-back],[data-lang]');
+ if(e.target.id==='sheet'){$('#sheet').classList.remove('on');return;} if(!el)return;
+ if(el.dataset.lang){$('#langV').textContent=el.dataset.lang;}
+ if(el.dataset.close!==undefined)$('#sheet').classList.remove('on');
+ if(el.dataset.tab){hist=[];show(el.dataset.tab);}
+ if(el.dataset.go)show(el.dataset.go);
+ if(el.dataset.back!==undefined)show(hist.pop()||'home',false);
+ if(el.dataset.sheet)sheet(el.dataset.sheet);
+ if(el.dataset.toast)toast(el.dataset.toast);});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1),false));
+show(location.hash.slice(1)||'home',false);
+}
+</script>
+</body>
+</html>
