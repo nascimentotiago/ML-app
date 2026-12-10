@@ -228,7 +228,7 @@ function show(id,push=true){if(!document.getElementById(id))id='home';const cur=
  $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);window.scrollTo(0,0);cascade(document.getElementById(id));}
 // data
 const UPD=[{tag:'EXIT',t:'Fund II sells Belgian cybersecurity company',s:'Venture Capital II',d:'2 Dec',new:1,img:1,k:'fund',w:'This week'},
-{tag:'REPORT',t:'Q3 2026 report: your position in PE Fund III',s:'Private Equity Fund III',d:'28 Nov',new:1,k:'fund',w:'This week'},
+{tag:'REPORT',t:'Q3 2026 report: your position in PE Fund III',s:'Private Equity Fund III',d:'28 Nov',new:1,img:1,k:'fund',w:'This week'},
 {tag:'NEW IN PORTFOLIO',t:'CuspAI joins the VC portfolio',s:'Venture Capital II',d:'26 Nov',new:1,img:1,k:'fund',w:'This week'},
 {tag:'INSIGHT',t:'What does “called capital” mean for you?',s:'Marktlink Capital',d:'10 Nov',img:1,k:'ml',w:'Earlier'},
 {tag:'PAID',t:'Capital call VC Fund II received · € 30.000',s:'Venture Capital II',d:'4 Nov',k:'fund',w:'Earlier'},
