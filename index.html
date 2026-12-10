@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f2f2f2">
 <meta name="robots" content="noindex,nofollow">
 <title>Investor App Prototype</title>
 <meta name="claude:search" content="A clickable black-and-white mobile prototype of an investor app with five tabs: Home, Portfolio, Updates, Events and Documents, plus an account screen behind the avatar, plus fund detail and transactions screens. You tap through the screens like on a phone. Wireframe style with grey cards and sample data.">
@@ -18,14 +19,14 @@
 :root{color-scheme:light;--bg:#f2f2f2;--card:#fff;--ink:#2b2b2b;--soft:#5e5e5e;--mute:#8f8f8f;--line:#e3e3e3;--ph:#d6d6d6}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 button{color:inherit;font-family:inherit;-webkit-appearance:none;appearance:none}a{color:inherit}
-html,body{margin:0;background:#cfcfcf;color:var(--ink);font:15px/1.4 Manrope,system-ui,sans-serif}
+html,body{margin:0;background:#f2f2f2;color:var(--ink);font:15px/1.4 Manrope,system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
 .app{max-width:430px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--bg);position:relative;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-@media(min-width:500px){body{padding:24px 0}.app{border-radius:36px;min-height:860px;overflow:hidden;box-shadow:0 20px 60px #0003}}
+@media(min-width:500px){html,body{background:#cfcfcf}body{padding:24px 0}.app{border-radius:36px;min-height:860px;overflow:hidden;box-shadow:0 20px 60px #0003}}
 .screen{display:none;padding:calc(12px + env(safe-area-inset-top)) 20px 32px}.screen.on{display:block}
 @keyframes in{from{opacity:0;transform:translateY(4px)}}
 .top{display:flex;align-items:center;gap:12px;margin:8px 0 18px}.top h1{font-size:30px;margin:0;font-weight:700;flex:1}
